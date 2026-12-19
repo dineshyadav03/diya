@@ -5,9 +5,8 @@ files on 2026-10-21 and the files the repository tracks. It is an engineering re
 
 ## Diya's own licence
 
-The repository (https://github.com/dineshyadav03/diya) is **public** and has **no LICENSE file**; GitHub shows no licence. By default that means *all rights reserved*: people may read and fork it on GitHub (GitHub's
-terms allow that), and nothing else is granted. The README says the same ("All rights reserved: the code is published to read, and no licence to use, copy, modify or distribute it is granted"). Choosing a licence for Diya is the
-owner's decision; until it is made, nothing here changes it. Consequence for everything below: **code taken from an AGPL or GPL project cannot be placed in Diya**, because it would oblige the whole of Diya to be offered under that licence.
+The repository (https://github.com/dineshyadav03/diya) is **public** and carries an **MIT** `LICENSE` file, added on 2026-12-09 by the owner's decision. Before that date it had no licence file and was *all rights reserved*
+by default; that no longer applies. The README says the same ("Diya is MIT licensed: see LICENSE"). Copies taken before 2026-12-09 were under the earlier terms. Consequence for everything below: **code taken from an AGPL or GPL project cannot be placed in Diya**, because it would oblige the whole of Diya to be offered under that licence.
 
 ## Python dependencies
 

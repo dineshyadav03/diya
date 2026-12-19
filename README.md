@@ -192,7 +192,7 @@ Results vary between runs on a small model.
 
 ## Licence and credits
 
-All rights reserved: the code is published to read, and no licence to use, copy, modify or distribute it is granted.
+Diya is MIT licensed: see [LICENSE](LICENSE). You may use, copy, modify and distribute it, with the copyright notice kept.
 
 **Other people's work.** Everything taken from another project, code or assets, is listed with its licence and author in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), which also says how it is
 handled (licence read first, notice kept, author named, changes marked). Ideas that came from other projects are credited in [RESEARCH.md](RESEARCH.md). Libraries Diya depends on keep their own licences

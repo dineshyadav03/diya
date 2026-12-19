@@ -1,6 +1,6 @@
 """The licence review is checked, not trusted (docs/LICENCES.md; task DIYA-225), added 2026-10-21.
 
-What this proves: Diya's own licence is what the review and the README say (all rights reserved: no LICENSE file is tracked); the numbers the review states about the Python lock and the web UI's lock are
+What this proves: Diya's own licence is what the review and the README say (MIT: a LICENSE file is tracked); the numbers the review states about the Python lock and the web UI's lock are
 the numbers in those files; the web UI's lock holds no GPL, AGPL or SSPL package and no LGPL package except the optional `@img/sharp-*` image tools the review explains (so a new one cannot arrive unnoticed),
 and every locked package states a licence; every Python package installed here that Diya's lock names has no GPL, AGPL, LGPL or SSPL licence; every package pyproject names appears in the review; every icon
 Diya ships from another author is in THIRD_PARTY_NOTICES.md; and no tracked file carries the markers of the blueprint's pasted third-party pages, which must stay on the owner's computer. It does not
@@ -25,11 +25,12 @@ def tracked():
     return [ROOT / line for line in out if line]
 
 
-def test_diya_is_all_rights_reserved_and_no_licence_file_is_tracked():
+def test_diya_is_mit_licensed_and_the_licence_file_is_tracked():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "All rights reserved" in readme and "no LICENSE file" in REVIEW
-    names = {path.name.upper() for path in tracked() if path.parent == ROOT}
-    assert not names & {"LICENSE", "LICENSE.MD", "LICENSE.TXT", "COPYING"}
+    assert "MIT licensed" in readme and "MIT" in REVIEW and "no LICENSE file" not in REVIEW
+    licence = [path for path in tracked() if path.parent == ROOT and path.name.upper() in {"LICENSE", "LICENSE.MD", "LICENSE.TXT"}]
+    assert licence, "the MIT LICENSE file must be tracked"
+    assert licence[0].read_text(encoding="utf-8").lstrip().startswith("MIT License")
 
 
 def test_the_numbers_the_review_states_about_the_python_lock_are_the_locks():

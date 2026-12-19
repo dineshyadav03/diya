@@ -424,7 +424,7 @@ copied; they were only read). Reports are now meant to be short and to lead with
 ### 8.3 The licence rule
 
 Ideas, designs and formats are free to take. Code from another project goes in only with its licence read, its notice kept and its author credited, and is never presented as ours. MIT and Apache-2.0 code may be
-used that way; AGPL code is not used, because Diya is published "all rights reserved" and AGPL would oblige the whole of it to be offered under AGPL. So far **nothing has been copied**; other projects were read.
+used that way; AGPL code is not used, because Diya is MIT licensed and AGPL would oblige the whole of it to be offered under AGPL. So far **nothing has been copied**; other projects were read.
 The rule is in `THIRD_PARTY_NOTICES.md`.
 
 ---
