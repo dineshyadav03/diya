@@ -33,13 +33,14 @@ Neither can look at code Diya wrote; they look up the versions of other people's
 
 ## The advisories that are ignored on purpose
 
-`pip-audit` also reports six advisories for which no fix exists or the fix is a major upgrade, and which do not apply to how Diya uses the package. They are listed in CI so that a **new** advisory still fails the build.
+`pip-audit` also reports ten advisories for which no fix exists or the fix is a major upgrade, and which do not apply to how Diya uses the package. They are listed in CI so that a **new** advisory still fails the build.
 
 | Advisory | Package | Why it does not apply |
 |---|---|---|
 | PYSEC-2026-311, PYSEC-2026-3813, PYSEC-2026-3814, PYSEC-2026-3815 | `chromadb` 1.5.9 | All four are about the Chroma **server** (its `/api/v2/tenants/...` endpoints and its authorisation providers). Diya uses an in-process client (`chromadb.Client(Settings(anonymized_telemetry=False))` in `diya.py`): it starts no server and has no tenants. No fixed version is listed. |
 | PYSEC-2026-4114 | `oauthlib` 3.3.1 | A timing difference in the **authorisation server** side of the PKCE grant (`grant_types/authorization_code.py`). Diya does not import `oauthlib`; it is a transitive package. The fix is the major version 4.0.0. |
 | PYSEC-2026-1845 | `pytest` 8.4.0 | Local users of a shared UNIX machine can interfere through the `/tmp/pytest-of-{user}` directory. The tests run on one person's Windows computer and on a fresh CI machine. The fix is the major version 9.0.3, a change to the test tool that was not made as part of this. |
+| PYSEC-2026-4403, PYSEC-2026-4404, PYSEC-2026-4405, PYSEC-2026-4406 | `orjson` 3.13.0 | Memory-safety and key-handling faults in `orjson.dumps()` and `orjson.loads()` (a heap overflow on attacker-controlled lists, a released `memoryview`, a hash collision in the key cache). Diya never imports `orjson`; it arrives through `chromadb`, which uses it only in its HTTP server and HTTP client (`chromadb/server/fastapi`, `chromadb/api/fastapi.py`). Diya uses the in-process client, `chromadb.Client(Settings(anonymized_telemetry=False))`, whose default is the Rust bindings, so none of that code is loaded and no outside data reaches `orjson`. No fixed release exists yet (3.13.0 is the latest). **Re-read this if Diya ever uses `chromadb.HttpClient` or runs a Chroma server, and drop the ignore when a fixed `orjson` is released.** |
 
 Re-read this table when any of those packages is upgraded: the ignore should go when the reason does.
 

@@ -88,7 +88,7 @@ def ignored_in_ci():
 
 def test_the_advisories_ci_ignores_are_exactly_the_ones_the_page_explains():
     ignored = ignored_in_ci()
-    assert len(ignored) == 6
+    assert len(ignored) == 10
     explained = set(re.findall(r"PYSEC-[0-9]+-[0-9]+", DOC.split("## The advisories that are ignored on purpose", 1)[1].split("## Licences", 1)[0]))
     assert ignored == explained
 

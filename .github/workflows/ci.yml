@@ -26,14 +26,15 @@ jobs:
         run: python -m pytest
 
       # Known-vulnerability scan of what was just installed (pip-audit, from the Python Packaging Authority; task DIYA-213). It fails the build on any advisory that is not on the list below.
-      # The six ignored advisories are the ones that do not apply to how Diya uses the package, each with its reason in docs/DEPENDENCIES.md; tests/test_dependencies.py fails if this list and
+      # The ten ignored advisories are the ones that do not apply to how Diya uses the package, each with its reason in docs/DEPENDENCIES.md; tests/test_dependencies.py fails if this list and
       # that page disagree.
       - name: Audit the Python dependencies for known vulnerabilities
         run: |
           pip install pip-audit==2.10.1
           pip-audit \
             --ignore-vuln PYSEC-2026-311 --ignore-vuln PYSEC-2026-3813 --ignore-vuln PYSEC-2026-3814 --ignore-vuln PYSEC-2026-3815 \
-            --ignore-vuln PYSEC-2026-4114 --ignore-vuln PYSEC-2026-1845
+            --ignore-vuln PYSEC-2026-4114 --ignore-vuln PYSEC-2026-1845 \
+            --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
 
       # Encoding and line-ending hygiene is already a test (tests/test_text_files.py), so it runs
       # as part of the step above; no separate step needed for that one. This address scan also
