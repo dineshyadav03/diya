@@ -42,7 +42,7 @@ them (`node_modules` is not tracked) and Diya does not ship an app bundle, so Di
 |---|---|---|---|
 | `mic-16.svg` and `arrow-up-16.svg` icons | `frontend/public/icons/` | MIT, Jakub Antalik (Libraries.dev); notice and licence text kept | in `THIRD_PARTY_NOTICES.md` |
 | Screenshots of Diya's own pages | `docs/screenshot-*.png` | Diya's own interface; looked at today: they show an invented person ("Alex", Pune), not the owner's data | no third-party rights involved |
-| `Truffle_Research_Dossier.pdf`, `RESEARCH.md` | repository root | the owner's and Diya's own writing about public products, with sources named; short quotations only | see the rule below |
+| `Truffle_Research_Dossier.pdf` (in `archive/dossier/`), `RESEARCH.md` | `archive/dossier/`, repository root | the owner's and Diya's own writing about public products, with sources named; short quotations only | see the rule below |
 | Video transcripts, the blueprint's pasted source pages, screenshots of other companies' products | **not in the repository**: they are in the owner's `Downloads` folder | third-party text and images, rights not ours | **must not be committed**; `tests/test_licences.py` fails if a tracked file carries the blueprint's page markers |
 
 ## The rule for source research that is shared or published

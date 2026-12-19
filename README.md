@@ -198,5 +198,5 @@ Diya is MIT licensed: see [LICENSE](LICENSE). You may use, copy, modify and dist
 handled (licence read first, notice kept, author named, changes marked). Ideas that came from other projects are credited in [RESEARCH.md](RESEARCH.md). Libraries Diya depends on keep their own licences
 ([pyproject.toml](pyproject.toml), `frontend/package.json`).
 
-The project began as a study of a research dossier: `dossier_content.py` is its source; the PDF (`render_pdf.py`) and the web page (`render_html.py`, standard library only) are both generated from it, and a
+The project began as a study of a research dossier, now kept in [archive/dossier](archive/dossier/): `dossier_content.py` is its source; the PDF (`render_pdf.py`) and the web page (`render_html.py`, standard library only) are both generated from it, and a
 test fails if the committed page is stale.

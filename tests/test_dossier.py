@@ -16,10 +16,13 @@ import types
 
 import pytest
 
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DOSSIER = ROOT / "archive" / "dossier"  # the dossier was archived: its generators and the page sit here
+sys.path.insert(0, str(DOSSIER))
+
 import dossier_content
 import render_html
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def content(**overrides):
@@ -43,12 +46,12 @@ def page(*blocks, **kw):
 # --- the committed page is the generated page -------------------------------------------------------
 
 def test_the_committed_page_is_exactly_what_the_content_produces():
-    committed = (ROOT / "truffle-research.html").read_text(encoding="utf-8")
+    committed = (DOSSIER / "truffle-research.html").read_text(encoding="utf-8")
     assert committed == render_html.build(), "run: python render_html.py"
 
 
 def test_the_check_command_agrees(tmp_path):
-    result = subprocess.run([sys.executable, str(ROOT / "render_html.py"), "--check"], cwd=ROOT, capture_output=True, text=True, timeout=60)
+    result = subprocess.run([sys.executable, str(DOSSIER / "render_html.py"), "--check"], cwd=DOSSIER, capture_output=True, text=True, timeout=60)
     assert result.returncode == 0 and "up to date" in result.stdout, result.stdout + result.stderr
 
 
@@ -191,7 +194,7 @@ def test_the_content_and_the_page_generator_import_without_a_pdf_library(run_pyt
         "import sys\nsys.modules['reportlab'] = None  # importing it would now raise\n"
         "import dossier_content, render_html\nprint(len(render_html.build()) > 10000)\n"
     )
-    result = run_python(code)
+    result = run_python(code, env={"PYTHONPATH": str(DOSSIER)})
     assert result.returncode == 0 and result.stdout.strip() == "True", result.stderr
 
 

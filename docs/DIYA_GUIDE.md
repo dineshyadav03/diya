@@ -548,7 +548,7 @@ What nearly everyone has now: local models, memory across chats, scheduled promp
 - **API modules:** the `diya_*_api.py` files, one per area.
 - **Benchmarks and tools:** `diya_evals.py`, `diya_*_bench.py`, `diya_advisor.py`, `diya_data.py`, `diya_run.py`, `diya_warm.py`.
 - **Interface:** `frontend/` (`app/` pages and `api/` proxy routes, `components/`, `lib/`).
-- **First phase:** `milestone*.py`, `archive/`. **Research:** `RESEARCH.md`, `Truffle_Research_Dossier.pdf`, `docs/COMPARISON.md`.
+- **First phase:** `milestone*.py`, `archive/`. **Research:** `RESEARCH.md`, `archive/dossier/` (the Truffle dossier), `docs/COMPARISON.md`.
 
 ### D. Settings that matter (all are `DIYA_*` environment variables; the full list is in `diya_config.py`)
 

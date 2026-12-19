@@ -105,7 +105,7 @@ def _git(*args):
 def test_gitattributes_pins_lf_and_leaves_binaries_alone():
     text = (ROOT / ".gitattributes").read_text(encoding="utf-8")
     assert "* text=auto eol=lf" in text
-    for path, expected in (("diya.py", {"eol": "lf", "text": "auto"}), ("Truffle_Research_Dossier.pdf", {"text": "unset"})):
+    for path, expected in (("diya.py", {"eol": "lf", "text": "auto"}), ("archive/dossier/Truffle_Research_Dossier.pdf", {"text": "unset"})):
         attrs = {}
         for line in _git("check-attr", "eol", "text", "--", path).splitlines():
             _, name, value = line.split(": ")
